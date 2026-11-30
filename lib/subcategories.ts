@@ -194,9 +194,7 @@ export const getNavMenu = unstable_cache(
     return CATEGORY_ORDER.map((key) => ({
       key,
       label: CATEGORY_META[key].label,
-      // Blushing Blooms opens its Coming Soon page (/blushing-blooms); the shop itself stays at
-      // /shop?category=blushing-blooms, and the footer still links there.
-      href: key === 'BLUSHING_BLOOMS' ? CATEGORY_META[key].base : shopCategoryHref(key),
+      href: shopCategoryHref(key),
       layout: MENU_LAYOUT[key],
       hero: MENU_HERO[key],
       /*
