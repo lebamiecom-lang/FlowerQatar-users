@@ -3,21 +3,33 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Cormorant_Garamond, Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const cormorant = Cormorant_Garamond({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
+const cormorant = localFont({
+  src: [
+    { path: '../public/fonts/CormorantGaramond-Light.woff2', weight: '300', style: 'normal' },
+    { path: '../public/fonts/CormorantGaramond-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/CormorantGaramond-Medium.woff2', weight: '500', style: 'normal' },
+    { path: '../public/fonts/CormorantGaramond-SemiBold.woff2', weight: '600', style: 'normal' },
+    { path: '../public/fonts/CormorantGaramond-Bold.woff2', weight: '700', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-serif',
+  fallback: ['Georgia', 'Garamond', 'serif'],
 });
 
-const montserrat = Montserrat({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
+const montserrat = localFont({
+  src: [
+    { path: '../public/fonts/Montserrat-Light.woff2', weight: '300', style: 'normal' },
+    { path: '../public/fonts/Montserrat-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/Montserrat-Medium.woff2', weight: '500', style: 'normal' },
+    { path: '../public/fonts/Montserrat-SemiBold.woff2', weight: '600', style: 'normal' },
+    { path: '../public/fonts/Montserrat-Bold.woff2', weight: '700', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-sans',
+  fallback: ['Trebuchet MS', 'Arial', 'sans-serif'],
 });
 
 export default function GlobalNotFound() {
