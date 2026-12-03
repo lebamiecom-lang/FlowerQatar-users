@@ -58,6 +58,7 @@ export async function DELETE(_request: Request, { params }: Context) {
     const { id } = await params;
     const existing = await prisma.subcategory.findUnique({ where: { id }, include: { _count: { select: { products: true } } } });
     if (!existing) return NextResponse.json({ error: 'Subcategory not found' }, { status: 404 });
+    if (existing.isCatchAll) return NextResponse.json({ error: 'Catch-all subcategories cannot be deleted. Edit it instead to change its name or settings.' }, { status: 403 });
     if (existing._count.products) return NextResponse.json({ error: `This subcategory is used by ${existing._count.products} product(s). Reassign them before deleting it.` }, { status: 409 });
     await prisma.subcategory.delete({ where: { id } }); publishChange({ type: 'subcategory.deleted', ids: [id] });
     return NextResponse.json({ message: 'Subcategory deleted' });
