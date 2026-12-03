@@ -167,7 +167,7 @@ export const getSubcategories = cache(
 );
 
 export async function getAdminSubcategoryOptions(): Promise<
-  { id: string; categoryType: CategoryType; name: string }[]
+  { id: string; categoryType: CategoryType; name: string; isCatchAll: boolean }[]
 > {
   try {
     return (
@@ -180,6 +180,7 @@ export async function getAdminSubcategoryOptions(): Promise<
       id: s.id,
       categoryType: typeFor(s.category.name),
       name: s.name,
+      isCatchAll: s.isCatchAll,
     }));
   } catch (error) {
     logDbError('getAdminSubcategoryOptions', error);

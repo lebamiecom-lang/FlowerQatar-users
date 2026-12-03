@@ -117,6 +117,9 @@ export async function createProduct(data: ProductFormValues) {
         include: { category: true },
       });
       if (!subcat) return { success: false, error: "Selected subcategory no longer exists" };
+      if (subcat.isCatchAll) {
+        return { success: false, error: "Catch-all subcategories cannot be assigned directly to products. Select a specific subcategory instead." };
+      }
       if (subcat.category?.name) {
         resolvedCategoryType = subcat.category.name as CategoryType;
       }
@@ -196,6 +199,9 @@ export async function updateProduct(id: string, data: ProductFormValues) {
         include: { category: true },
       });
       if (!subcat) return { success: false, error: "Selected subcategory no longer exists" };
+      if (subcat.isCatchAll) {
+        return { success: false, error: "Catch-all subcategories cannot be assigned directly to products. Select a specific subcategory instead." };
+      }
       if (subcat.category?.name) {
         resolvedCategoryType = subcat.category.name as CategoryType;
       }

@@ -56,3 +56,6 @@ dev-server.log
 
 # Deployment archives built from this tree (see the GoDaddy deploy notes).
 *.zip
+
+# Ignore Markdown documentation files (new files only; tracked files preserved)
+*.md

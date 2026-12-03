@@ -54,13 +54,13 @@ export const jedira = localFont({
  * (it is a Hebrew display family with almost no Latin coverage). Montez stands in for it — the
  * nearest available script — and is labelled honestly rather than under the Figma name.
  */
-const montecarlo = MonteCarlo({ weight: '400', display: 'swap', preload: false, subsets: ['latin'], variable: '--font-montecarlo' });
-const nothingYouCouldDo = Nothing_You_Could_Do({ weight: '400', display: 'swap', preload: false, subsets: ['latin'], variable: '--font-nothing-you-could-do' });
-const marckScript = Marck_Script({ weight: '400', display: 'swap', preload: false, subsets: ['latin'], variable: '--font-marck-script' });
-const poltawskiNowy = Poltawski_Nowy({ display: 'swap', preload: false, subsets: ['latin'], variable: '--font-poltawski-nowy' });
-const montez = Montez({ weight: '400', display: 'swap', preload: false, subsets: ['latin'], variable: '--font-montez' });
-const galada = Galada({ weight: '400', display: 'swap', preload: false, subsets: ['latin'], variable: '--font-galada' });
-const gwendolyn = Gwendolyn({ weight: '700', display: 'swap', preload: false, subsets: ['latin'], variable: '--font-gwendolyn' });
+const montecarlo = MonteCarlo({ weight: '400', display: 'optional', preload: false, subsets: ['latin'], variable: '--font-montecarlo' });
+const nothingYouCouldDo = Nothing_You_Could_Do({ weight: '400', display: 'optional', preload: false, subsets: ['latin'], variable: '--font-nothing-you-could-do' });
+const marckScript = Marck_Script({ weight: '400', display: 'optional', preload: false, subsets: ['latin'], variable: '--font-marck-script' });
+const poltawskiNowy = Poltawski_Nowy({ display: 'optional', preload: false, subsets: ['latin'], variable: '--font-poltawski-nowy' });
+const montez = Montez({ weight: '400', display: 'optional', preload: false, subsets: ['latin'], variable: '--font-montez' });
+const galada = Galada({ weight: '400', display: 'optional', preload: false, subsets: ['latin'], variable: '--font-galada' });
+const gwendolyn = Gwendolyn({ weight: '700', display: 'optional', preload: false, subsets: ['latin'], variable: '--font-gwendolyn' });
 
 /** Every font variable class the Blushing Blooms page root must carry. */
 export const blushingFontVars = [

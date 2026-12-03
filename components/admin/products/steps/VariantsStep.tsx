@@ -33,7 +33,7 @@ const POPULAR_COUNTRIES = POPULAR_COUNTRY_NAMES.map((name) =>
   ALL_COUNTRIES.find((c) => c.name.toLowerCase() === name.toLowerCase())
 ).filter(Boolean) as (typeof ALL_COUNTRIES)[number][];
 
-type SubOption = { id: string; categoryType: string; name: string };
+type SubOption = { id: string; categoryType: string; name: string; isCatchAll?: boolean };
 
 /** The part of the form's error tree read here: whether a variant's name has an error. */
 type VariantErrors = { variantName?: { message?: string } }[];
@@ -55,9 +55,10 @@ export default function VariantsStep({ subcategories = [] }: { subcategories?: S
     }
   }, [selectedSubId, selectedType, subcategories, setValue]);
 
+  // Filter subcategories: only show normal (non-catch-all) entries for product assignment
   const subOptions = selectedType
-    ? subcategories.filter((s) => s.categoryType === selectedType)
-    : subcategories;
+    ? subcategories.filter((s) => s.categoryType === selectedType && !s.isCatchAll)
+    : subcategories.filter((s) => !s.isCatchAll);
   const { fields, append, remove } = useFieldArray({
     control,
     name: "variants",
